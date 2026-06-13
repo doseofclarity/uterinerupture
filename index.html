@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Uterine Rupture – Obstetric Emergency | MCN Review</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        .transition-all { transition: all 0.3s ease; }
+        .recall-mode .reveal-text {
+            background-color: #cbd5e1;
+            color: transparent;
+            border-radius: 0.375rem;
+            padding: 0 0.25rem;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+            box-shadow: inset 0 0 0 1px #94a3b8;
+        }
+        .recall-mode .reveal-text:hover,
+        .recall-mode .reveal-text.revealed {
+            background-color: #fecaca;
+            color: #1e293b;
+            box-shadow: none;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #b91c1c; border-radius: 8px; }
+        .content-section { animation: fade 0.3s ease; }
+        @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .quiz-feedback-correct { background-color: #dcfce7; border-left: 4px solid #22c55e; }
+        .quiz-feedback-wrong { background-color: #fee2e2; border-left: 4px solid #ef4444; }
+        .locked-section { opacity: 0.6; cursor: not-allowed; pointer-events: none; }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { rupture: { light: '#fef2f2', DEFAULT: '#b91c1c', dark: '#991b1b' } } } }
+        }
+    </script>
+</head>
+<body class="bg-slate-100 h-screen flex flex-col md:flex-row font-sans text-slate-800 overflow-hidden">
+
+    <!-- Mobile Header -->
+    <div class="md:hidden bg-rupture-dark text-white p-4 flex justify-between items-center shadow-md z-30 shrink-0">
+        <button onclick="toggleMobileMenu()" class="text-white focus:outline-none z-40">
+            <i class="fa-solid fa-bars text-2xl"></i>
+        </button>
+        <h1 class="font-bold text-lg absolute left-1/2 transform -translate-x-1/2 pointer-events-none">
+            <i class="fa-solid fa-fill-drip mr-2"></i> Uterine Rupture
+        </h1>
+        <div class="w-8"></div>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <nav id="sidebar" class="hidden md:flex flex-col w-full md:w-80 bg-white shadow-2xl h-full absolute md:relative z-30 transition-transform duration-300 shrink-0 border-r border-slate-200">
+        <div class="p-6 bg-gradient-to-br from-rupture-dark to-rupture text-white hidden md:block shrink-0">
+            <h1 class="font-black text-2xl tracking-wide"><i class="fa-solid fa-hand-holding-medical mr-2"></i> Uterine Rupture</h1>
+            <p class="text-sm text-red-200 mt-1 font-medium">Obstetric Emergency · Pillitteri</p>
+        </div>
+        <div class="flex-1 overflow-y-auto py-4">
+            <ul class="space-y-1 text-sm font-medium">
+                <li><button onclick="showSection('home')" id="btn-home" class="nav-btn w-full text-left px-6 py-3 bg-rupture-light text-rupture-dark border-r-4 border-rupture-dark transition-colors"><i class="fa-solid fa-house w-6 nav-icon"></i><i class="fa-solid fa-lock w-6 hidden"></i> Home / Start</button></li>
+                <li><button onclick="showSection('overview')" id="btn-overview" class="nav-btn w-full text-left px-6 py-3 text-slate-700 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-chart-line w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Overview & Definitions</button></li>
+                <li><button onclick="showSection('risk')" id="btn-risk" class="nav-btn w-full text-left px-6 py-3 text-slate-700 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-triangle-exclamation w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Risk Factors & Causes</button></li>
+                <li><button onclick="showSection('types')" id="btn-types" class="nav-btn w-full text-left px-6 py-3 text-slate-700 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-list w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Types (Complete vs Incomplete)</button></li>
+                <li><button onclick="showSection('clinical')" id="btn-clinical" class="nav-btn w-full text-left px-6 py-3 text-slate-700 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-stethoscope w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Clinical Manifestations</button></li>
+                <li><button onclick="showSection('management')" id="btn-management" class="nav-btn w-full text-left px-6 py-3 text-slate-700 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-truck-medical w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Emergency Management</button></li>
+                <li><button onclick="showSection('nursing')" id="btn-nursing" class="nav-btn w-full text-left px-6 py-3 text-slate-700 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-user-nurse w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Nursing Care & Complications</button></li>
+                <li><button onclick="showSection('mnemonics')" id="btn-mnemonics" class="nav-btn w-full text-left px-6 py-3 text-slate-700 hover:bg-slate-50 transition-colors border-t border-slate-200 mt-2 locked-section"><i class="fa-solid fa-brain w-6 text-rupture nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Mnemonics & Summary</button></li>
+                <li><button onclick="showSection('final_quiz_sec')" id="btn-final_quiz_sec" class="nav-btn w-full text-left px-6 py-3 text-slate-700 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-graduation-cap w-6 text-amber-500 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Final 50‑Item Exam</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="flex-1 h-full overflow-y-auto bg-slate-100 relative w-full">
+        <div class="fixed top-16 md:top-4 right-4 md:right-8 z-40 flex items-center bg-white/90 backdrop-blur px-4 py-3 rounded-full shadow-lg border border-slate-200 cursor-pointer hover:bg-slate-50 transition-colors" onclick="toggleRecallMode()">
+            <span class="mr-3 text-sm font-bold text-slate-700 hidden md:inline"><i class="fa-solid fa-brain text-rupture mr-1"></i> Active Recall</span>
+            <button id="recall-toggle" class="w-12 h-6 bg-slate-300 rounded-full relative transition-colors duration-300 focus:outline-none shadow-inner pointer-events-none">
+                <div id="recall-knob" class="w-5 h-5 bg-white rounded-full absolute top-0.5 left-0.5 transition-transform duration-300 shadow"></div>
+            </button>
+        </div>
+
+        <div class="p-4 md:p-8 max-w-6xl mx-auto pb-32">
+            <!-- HOME SECTION -->
+            <section id="home" class="content-section flex flex-col items-center justify-center min-h-[80vh] text-center block">
+                <div class="bg-gradient-to-br from-slate-800 to-rupture-dark text-white rounded-3xl shadow-2xl p-10 md:p-16 w-full relative overflow-hidden">
+                    <div class="absolute top-0 right-0 -mt-10 -mr-10 text-white opacity-5 pointer-events-none"><i class="fa-solid fa-fill-drip text-[20rem]"></i></div>
+                    <div class="relative z-10">
+                        <div class="bg-white/10 backdrop-blur-sm inline-block p-4 rounded-full text-red-300 mb-6 shadow-sm border border-white/20">
+                            <i class="fa-solid fa-hand-holding-medical text-5xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-300 mb-2 uppercase tracking-widest">Maternal & Child Health Nursing</h3>
+                        <h1 class="text-4xl md:text-6xl font-black text-white mb-6 leading-tight drop-shadow-md">Uterine Rupture</h1>
+                        <div class="bg-white/10 backdrop-blur inline-block px-6 py-3 rounded-full mb-10 border border-white/20">
+                            <p class="text-lg text-white font-medium">Obstetric Emergency · Life‑Threatening | <strong>Adele Pillitteri, 7e</strong></p>
+                        </div>
+                        <button onclick="unlockFirstSection()" class="bg-slate-600 hover:bg-slate-500 text-white font-black py-4 px-10 rounded-full shadow-xl transition-transform hover:scale-105 text-lg flex items-center mx-auto focus:outline-none">
+                            Begin Module <i class="fa-solid fa-arrow-right ml-3"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 1. OVERVIEW & DEFINITIONS -->
+            <section id="overview" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-4 border-b-2 border-rupture pb-3"><i class="fa-solid fa-chart-line text-rupture mr-4"></i> Overview & Definitions</h2>
+                    <p><strong>Uterine rupture</strong> – a complete or incomplete tearing of the uterine wall, most commonly occurring during labor or delivery. It is a rare but catastrophic obstetric emergency associated with high maternal and fetal morbidity/mortality. Incidence: 0.5–1% in women with previous uterine scar; lower in unscarred uteri.</p>
+                    <div class="grid md:grid-cols-2 gap-5 mt-4">
+                        <div class="bg-slate-50 p-4 rounded-xl"><strong>📌 Key Definition</strong><br><span class="reveal-text">Complete rupture: tear through all layers (endometrium, myometrium, peritoneum), resulting in communication between uterine and peritoneal cavities. Incomplete (partial): peritoneum remains intact; uterine muscle torn.</span></div>
+                        <div class="bg-slate-50 p-4 rounded-xl"><strong>⚠️ Significance</strong><br><span class="reveal-text">Maternal mortality 1–5%, fetal mortality 20–50%. Most ruptures occur in women with prior cesarean section (especially classical incision).</span></div>
+                    </div>
+                    <div class="bg-rupture-light p-3 rounded-lg mt-4"><i class="fa-regular fa-lightbulb"></i> <strong>Key concept:</strong> Uterine rupture must be suspected in any patient with a uterine scar who presents with sudden abdominal pain, cessation of contractions, and fetal distress.</div>
+                    <button onclick="openQuiz('overview')" class="mt-6 w-full bg-slate-800 text-white font-black py-3 rounded-xl">Take Quiz → Unlock Next</button>
+                </div>
+            </section>
+
+            <!-- 2. RISK FACTORS & CAUSES -->
+            <section id="risk" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-4 border-b-2 border-rupture pb-3"><i class="fa-solid fa-triangle-exclamation text-rupture mr-4"></i> Risk Factors & Causes</h2>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>Previous uterine scar (most important):</strong> <span class="reveal-text">Classical cesarean section (4–8% risk), prior myomectomy, hysterotomy. Low transverse scar <1% risk.</span></li>
+                        <li><strong>Obstructed labor / CPD:</strong> <span class="reveal-text">Prolonged labor, neglected obstructed labor leads to thinned lower segment.</span></li>
+                        <li><strong>Grand multiparity (≥5 births):</strong> <span class="reveal-text">Uterine muscle weakened by repeated distension.</span></li>
+                        <li><strong>Oxytocin misuse / hyperstimulation:</strong> <span class="reveal-text">Excessive or prolonged oxytocin infusion, especially in scarred uterus.</span></li>
+                        <li><strong>Trauma:</strong> <span class="reveal-text">Forceps delivery, internal version, fundal pressure, motor vehicle accident.</span></li>
+                        <li><strong>Uterine overdistension:</strong> <span class="reveal-text">Multiple gestation, hydramnios, macrosomia.</span></li>
+                        <li><strong>Placenta percreta / accreta:</strong> <span class="reveal-text">Placenta invading through uterine wall.</span></li>
+                        <li><strong>Congenital uterine anomalies:</strong> <span class="reveal-text">Bicornuate uterus, rudimentary horn.</span></li>
+                    </ul>
+                    <div class="bg-amber-50 p-3 rounded-lg mt-4"><strong>⚠️ High‑risk groups:</strong> <span class="reveal-text">Prior classical C‑section (risk 4–8%), post‑myomectomy, prolonged obstructed labor, grand multiparity.</span></div>
+                    <button onclick="openQuiz('risk')" class="mt-6 w-full bg-slate-800 text-white font-black py-3 rounded-xl">Take Quiz → Unlock Next</button>
+                </div>
+            </section>
+
+            <!-- 3. TYPES (COMPLETE VS INCOMPLETE) -->
+            <section id="types" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-4 border-b-2 border-rupture pb-3"><i class="fa-solid fa-list text-rupture mr-4"></i> Types of Uterine Rupture</h2>
+                    <div class="grid md:grid-cols-2 gap-5">
+                        <div class="bg-red-50 p-4 rounded-xl"><strong>🔴 Complete Rupture</strong><br><span class="reveal-text">Full‑thickness tear through all uterine layers (endometrium, myometrium, peritoneum). Communication between uterine and peritoneal cavity. Fetus often partially or completely extrudes into abdomen. Massive hemoperitoneum, severe maternal shock.</span></div>
+                        <div class="bg-red-50 p-4 rounded-xl"><strong>🟠 Incomplete (Partial) Rupture</strong><br><span class="reveal-text">Peritoneum remains intact; uterine muscle torn but visceral peritoneum covers the defect. Bleeding may be contained, less dramatic symptoms, but still serious. Can progress to complete rupture.</span></div>
+                        <div class="bg-red-50 p-4 rounded-xl"><strong>🔹 Dehiscence (Uterine Scar Separation)</strong><br><span class="reveal-text">Asymptomatic separation of previous cesarean scar without active bleeding. Often found incidentally at repeat C‑section. Lower risk than complete rupture.</span></div>
+                        <div class="bg-red-50 p-4 rounded-xl"><strong>📊 Rupture of Unscarred Uterus</strong><br><span class="reveal-text">Rare, usually associated with grand multiparity, obstructed labor, excessive oxytocin, or trauma. More catastrophic due to lack of prior scar protection.</span></div>
+                    </div>
+                    <div class="bg-rupture-light p-3 rounded-lg mt-4"><i class="fa-regular fa-message"></i> <strong>Clinical pearl:</strong> Scar dehiscence is often silent; complete rupture presents with sudden fetal bradycardia and maternal hypotension.</div>
+                    <button onclick="openQuiz('types')" class="mt-6 w-full bg-slate-800 text-white font-black py-3 rounded-xl">Take Quiz → Unlock Next</button>
+                </div>
+            </section>
+
+            <!-- 4. CLINICAL MANIFESTATIONS -->
+            <section id="clinical" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-4 border-b-2 border-rupture pb-3"><i class="fa-solid fa-stethoscope text-rupture mr-4"></i> Clinical Manifestations</h2>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>Classic triad:</strong> <span class="reveal-text">Sudden cessation of contractions, acute abdominal pain (“tearing” sensation), fetal bradycardia or absent FHR.</span></li>
+                        <li><strong>Maternal signs:</strong> <span class="reveal-text">Hypotension, tachycardia, pallor, signs of hypovolemic shock, vaginal bleeding (may be minimal or heavy).</span></li>
+                        <li><strong>Abdominal findings:</strong> <span class="reveal-text">Rigid, tender abdomen; loss of uterine contour; fetal parts easily palpable (in complete rupture); abnormal fetal lie.</span></li>
+                        <li><strong>Uterus:</strong> <span class="reveal-text">Contractions stop; uterus retracts upward (Ball’s sign).</span></li>
+                        <li><strong>Fetal distress:</strong> <span class="reveal-text">Late decelerations, prolonged decelerations, severe variable decelerations, or disappearance of heart rate.</span></li>
+                        <li><strong>Incomplete rupture:</strong> <span class="reveal-text">May have only mild pain, localized tenderness, no shock; diagnosis often made at C‑section.</span></li>
+                    </ul>
+                    <div class="bg-red-100 p-3 rounded-lg mt-4"><strong>🚨 Emergency signs:</strong> <span class="reveal-text">Sudden severe pain, fetal bradycardia, maternal shock → immediate laparotomy.</span></div>
+                    <button onclick="openQuiz('clinical')" class="mt-6 w-full bg-slate-800 text-white font-black py-3 rounded-xl">Take Quiz → Unlock Next</button>
+                </div>
+            </section>
+
+            <!-- 5. EMERGENCY MANAGEMENT -->
+            <section id="management" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-4 border-b-2 border-rupture pb-3"><i class="fa-solid fa-truck-medical text-rupture mr-4"></i> Emergency Management</h2>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>Immediate laparotomy:</strong> <span class="reveal-text">Definitive treatment. Prepare for emergency cesarean section.</span></li>
+                        <li><strong>Resuscitation:</strong> <span class="reveal-text">Large‑bore IV access (two lines), fluid resuscitation (crystalloids, blood transfusion), oxygen, monitor vitals.</span></li>
+                        <li><strong>Fetal delivery:</strong> <span class="reveal-text">Rapidly deliver the fetus (if alive) by C‑section; if fetus is in abdomen, deliver and prepare for neonatal resuscitation.</span></li>
+                        <li><strong>Uterine repair:</strong> <span class="reveal-text">If rupture is small and healthy tissue, primary repair (suturing) may be attempted. Large or non‑repairable tears → hysterectomy.</span></li>
+                        <li><strong>Control bleeding:</strong> <span class="reveal-text">Apply pressure, uterine artery ligation, internal iliac artery ligation, hysterectomy.</span></li>
+                        <li><strong>Post‑op care:</strong> <span class="reveal-text">ICU monitoring, blood products, antibiotics, pain management, DIC prophylaxis, psychological support.</span></li>
+                    </ul>
+                    <div class="bg-blue-50 p-3 rounded-lg mt-4"><i class="fa-regular fa-clock"></i> <strong>Key principle:</strong> <span class="reveal-text">Time from rupture to delivery is the most critical factor for fetal survival. Immediate surgical intervention is life‑saving.</span></div>
+                    <button onclick="openQuiz('management')" class="mt-6 w-full bg-slate-800 text-white font-black py-3 rounded-xl">Take Quiz → Unlock Next</button>
+                </div>
+            </section>
+
+            <!-- 6. NURSING CARE & COMPLICATIONS -->
+            <section id="nursing" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-4 border-b-2 border-rupture pb-3"><i class="fa-solid fa-user-nurse text-rupture mr-4"></i> Nursing Care & Complications</h2>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>Early recognition:</strong> <span class="reveal-text">Vigilant monitoring of patients with uterine scar, abnormal labor, or oxytocin use. Suspect rupture with sudden fetal bradycardia or cessation of contractions.</span></li>
+                        <li><strong>Pre‑rupture care:</strong> <span class="reveal-text">Identify high‑risk women, avoid unnecessary oxytocin, recommend trial of labor only after proper counseling, ensure blood availability.</span></li>
+                        <li><strong>During emergency:</strong> <span class="reveal-text">Activate rapid response team, start large‑bore IV, draw blood for crossmatch, administer oxygen, place Foley catheter, prepare for emergency C‑section, document all events.</span></li>
+                        <li><strong>Maternal complications:</strong> <span class="reveal-text">Hemorrhage, DIC, need for hysterectomy (loss of fertility), infection, renal failure, ARDS, death.</span></li>
+                        <li><strong>Fetal/neonatal complications:</strong> <span class="reveal-text">Hypoxic‑ischemic encephalopathy, acidosis, death, long‑term neurological damage.</span></li>
+                        <li><strong>Post‑operative care:</strong> <span class="reveal-text">Monitor vitals, bleeding, urine output, pain, incision; provide emotional support for loss of fetus or fertility; facilitate grief counseling.</span></li>
+                    </ul>
+                    <div class="bg-rupture-light p-3 rounded-lg mt-4"><i class="fa-regular fa-heart"></i> <strong>Nursing priority:</strong> <span class="reveal-text">Rapid recognition and immediate notification of provider. Do not delay – uterine rupture is a “call for help” emergency.</span></div>
+                    <button onclick="openQuiz('nursing')" class="mt-6 w-full bg-slate-800 text-white font-black py-3 rounded-xl">Take Quiz → Unlock Next</button>
+                </div>
+            </section>
+
+            <!-- 7. MNEMONICS & SUMMARY -->
+            <section id="mnemonics" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-4 border-b-2 border-rupture pb-3"><i class="fa-solid fa-brain text-rupture mr-4"></i> Mnemonics & Summary</h2>
+                    <div class="grid md:grid-cols-2 gap-5">
+                        <div class="bg-red-50 p-4 rounded-xl"><strong>📌 Risk factors “C.O.T.S.”</strong><br><span class="reveal-text">C – Classical scar, O – Obstructed labor, T – Trauma (forceps, oxytocin), S – Scar from prior surgery.</span></div>
+                        <div class="bg-red-50 p-4 rounded-xl"><strong>🩺 Clinical signs “S.T.O.P.”</strong><br><span class="reveal-text">S – Sudden cessation of contractions, T – Tearing pain, O – Off fetal heart (bradycardia), P – Peritoneal signs/shock.</span></div>
+                        <div class="bg-red-50 p-4 rounded-xl"><strong>🚨 Immediate management “C.A.R.E.S.”</strong><br><span class="reveal-text">C – Call for help, A – Airway/Oxygen, R – Resuscitate (IV fluids, blood), E – Emergency laparotomy, S – Stabilize.</span></div>
+                        <div class="bg-red-50 p-4 rounded-xl"><strong>📏 Scar types: Classical → higher risk</strong><br><span class="reveal-text">Classical incision (vertical) risk 4–8%; low transverse risk <1%.</span></div>
+                        <div class="bg-red-50 p-4 rounded-xl"><strong>🩸 Complications mnemonic “H.I.F.D.”</strong><br><span class="reveal-text">Hemorrhage, Infection, Fertility loss (hysterectomy), DIC.</span></div>
+                        <div class="bg-red-50 p-4 rounded-xl"><strong>⚡ Key pearl: “Silent dehiscence vs catastrophic rupture”</strong><br><span class="reveal-text">Dehiscence often asymptomatic; rupture presents with fetal bradycardia + maternal shock.</span></div>
+                    </div>
+                    <button onclick="openQuiz('mnemonics')" class="mt-6 w-full bg-slate-800 text-white font-black py-3 rounded-xl">Take Quiz → Unlock Final Exam</button>
+                </div>
+            </section>
+
+            <!-- FINAL EXAM SECTION -->
+            <section id="final_quiz_sec" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8 text-center min-h-[60vh] flex flex-col justify-center items-center">
+                    <i class="fa-solid fa-graduation-cap text-8xl text-amber-500 mb-6"></i>
+                    <h2 class="text-4xl font-black text-slate-800 mb-4">Final 50‑Item Exam: Uterine Rupture</h2>
+                    <p class="text-lg text-slate-600 mb-8 max-w-2xl">Covers definitions, risk factors, types, clinical signs, emergency management, nursing care, complications, and mnemonics. Score ≥75% to pass.</p>
+                    <button onclick="openQuiz('final_quiz')" class="w-full max-w-md bg-slate-800 text-white font-black py-4 rounded-xl shadow-md text-xl">Start Final Exam</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- QUIZ MODAL -->
+    <div id="quiz-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-slate-900/80 backdrop-blur-sm p-4">
+        <div class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl p-6 md:p-8 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeQuiz()" class="absolute top-4 right-4 text-slate-400 hover:text-red-500"><i class="fa-solid fa-xmark text-2xl"></i></button>
+            <h2 id="quiz-title" class="text-3xl font-black text-slate-800 mb-2"></h2>
+            <div id="quiz-questions-container" class="space-y-4 mt-4"></div>
+            <button id="quiz-submit-btn" onclick="submitQuiz()" class="mt-8 w-full bg-rupture text-white font-bold py-4 rounded-xl shadow-lg">Submit Answers</button>
+            <div id="quiz-result-container" class="hidden mt-6 p-4 rounded-xl bg-slate-100"></div>
+        </div>
+    </div>
+
+    <script>
+        let unlockedSections = ['home'];
+        // QUIZZES (10 questions each)
+        const quizzes = {
+            overview: { title: "Overview & Definitions", next: "risk", questions: [
+                { q: "Uterine rupture is defined as:", options: ["Painless dilation of cervix", "Tearing of the uterine wall during pregnancy/labor", "Placental abruption", "Premature rupture of membranes"], ans: 1 },
+                { q: "Complete uterine rupture involves:", options: ["Only endometrium", "All layers including peritoneum", "Myometrium only", "Serosa only"], ans: 1 },
+                { q: "Incidence of rupture in women with a previous classical cesarean scar is approximately:", options: ["<1%", "1-2%", "4-8%", "10-15%"], ans: 2 },
+                { q: "Which of the following is the most important risk factor for uterine rupture?", options: ["Grand multiparity", "Previous uterine scar", "Macrosomia", "Oxytocin use"], ans: 1 },
+                { q: "Uterine rupture is considered a:", options: ["Minor complication", "Catastrophic obstetric emergency", "Expected event in VBAC", "Self‑limiting condition"], ans: 1 },
+                { q: "The most common site of uterine rupture in a scarred uterus is:", options: ["Fundus", "Lower uterine segment (previous incision)", "Cervix", "Cornual area"], ans: 1 },
+                { q: "Maternal mortality from uterine rupture is estimated at:", options: ["<1%", "1–5%", "10–15%", "20–30%"], ans: 1 },
+                { q: "Fetal mortality from uterine rupture can be as high as:", options: ["5%", "10–20%", "20–50%", ">80%"], ans: 2 },
+                { q: "A patient with an unscarred uterus has rupture most often associated with:", options: ["Elective induction", "Obstructed labor or grand multiparity", "Diabetes", "Prematurity"], ans: 1 },
+                { q: "Which incision type carries the highest rupture risk in a subsequent pregnancy?", options: ["Low transverse", "Low vertical", "Classical (vertical) fundal", "J‑shaped"], ans: 2 }
+            ]},
+            risk: { title: "Risk Factors & Causes", next: "types", questions: [
+                { q: "Which condition greatly increases risk of uterine rupture?", options: ["Placenta previa", "Previous classical cesarean section", "Gestational diabetes", "Twins"], ans: 1 },
+                { q: "Oxytocin misuse can cause rupture by:", options: ["Decreasing uterine tone", "Hyperstimulation and excessive intrauterine pressure", "Weakening scar tissue", "Causing placental abruption"], ans: 1 },
+                { q: "Grand multiparity (≥5 births) is a risk factor because:", options: ["Uterine muscles are weakened", "Fetus is always large", "Placenta is often previa", "Cervix is incompetent"], ans: 0 },
+                { q: "Which of the following is NOT a risk factor for uterine rupture?", options: ["Obstructed labor", "Placenta accreta", "Nulliparity", "Fundal pressure during delivery"], ans: 2 },
+                { q: "Uterine overdistension from multiple gestation increases rupture risk due to:", options: ["Thinning of uterine wall", "Increased oxytocin sensitivity", "Abnormal presentation", "Placental insufficiency"], ans: 0 },
+                { q: "Traumatic rupture can occur from:", options: ["Forceps delivery", "Internal version", "Fundal pressure", "All of the above"], ans: 3 },
+                { q: "Women with a prior myomectomy (uterine fibroid removal) are at risk if:", options: ["Fibroids were small", "The endometrial cavity was entered", "Myomectomy was laparoscopic", "None"], ans: 1 },
+                { q: "The risk of rupture in low transverse cesarean scar is approximately:", options: ["<1%", "3-5%", "7-10%", "15%"], ans: 0 },
+                { q: "Prolonged obstructed labor leads to rupture primarily due to:", options: ["Fetal distress", "Thinning of lower uterine segment", "Infection", "Placental abruption"], ans: 1 },
+                { q: "Which maternal condition is associated with spontaneous unscarred uterine rupture?", options: ["Uterine anomaly (bicornuate)", "Chronic hypertension", "Hypothyroidism", "Renal disease"], ans: 0 }
+            ]},
+            types: { title: "Types (Complete vs Incomplete)", next: "clinical", questions: [
+                { q: "Complete rupture is characterized by:", options: ["Peritoneum intact", "Tear through all uterine layers", "No fetal distress", "Mild pain only"], ans: 1 },
+                { q: "Incomplete (partial) rupture:", options: ["Peritoneum remains intact", "Always requires hysterectomy", "No bleeding", "Always symptomatic"], ans: 0 },
+                { q: "Uterine dehiscence is often:", options: ["Asymptomatic, found incidentally at C‑section", "Catastrophic", "Associated with massive bleeding", "Always requires hysterectomy"], ans: 0 },
+                { q: "Which type of rupture has a higher risk of fetal extrusion into the abdomen?", options: ["Incomplete", "Dehiscence", "Complete", "Partial"], ans: 2 },
+                { q: "A patient with a prior C‑section presents with mild localized tenderness and no fetal distress. The likely type is:", options: ["Complete rupture", "Incomplete rupture or dehiscence", "Placental abruption", "Uterine atony"], ans: 1 },
+                { q: "Rupture of an unscarred uterus is usually:", options: ["Dehiscence", "Complete and catastrophic", "Asymptomatic", "Only seen postpartum"], ans: 1 },
+                { q: "The term 'dehiscence' specifically refers to:", options: ["Complete rupture", "Separation of a previous cesarean scar", "Incomplete rupture of a normal uterus", "Rupture of the cervix"], ans: 1 },
+                { q: "In complete rupture, the fetal heart rate is typically:", options: ["Normal", "Tachycardic", "Bradycardic or absent", "Accelerations"], ans: 2 },
+                { q: "Which type is more likely to be associated with silent presentation?", options: ["Complete rupture", "Dehiscence", "Rupture during second stage", "Traumatic rupture"], ans: 1 },
+                { q: "The most dangerous type of uterine rupture for the mother is:", options: ["Dehiscence", "Incomplete", "Complete with hemoperitoneum", "Postpartum rupture"], ans: 2 }
+            ]},
+            clinical: { title: "Clinical Manifestations", next: "management", questions: [
+                { q: "The classic triad of uterine rupture includes:", options: ["Fever, leukocytosis, uterine tenderness", "Sudden cessation of contractions, tearing pain, fetal bradycardia", "Polyhydramnios, macrosomia, prolonged labor", "Headache, visual changes, epigastric pain"], ans: 1 },
+                { q: "Maternal hypovolemic shock in rupture is caused by:", options: ["Infection", "Hemorrhage into peritoneal cavity", "Amniotic fluid embolism", "Seizure"], ans: 1 },
+                { q: "Which of the following is a sign of complete rupture on abdominal exam?", options: ["Uterus remains firm and contracted", "Fetal parts easily palpable, uterine contour lost", "Normal lie and presentation", "No tenderness"], ans: 1 },
+                { q: "Fetal heart rate pattern most suggestive of acute uterine rupture is:", options: ["Early decelerations", "Prolonged deceleration or bradycardia", "Moderate variability", "Accelerations"], ans: 1 },
+                { q: "A patient with a previous C‑section suddenly reports a 'tearing' sensation and contractions stop. The nurse should suspect:", options: ["Normal labor", "Uterine rupture", "Placental abruption", "Rupture of membranes"], ans: 1 },
+                { q: "Vaginal bleeding in uterine rupture is often:", options: ["Profuse external bleeding", "Minimal to moderate, not correlating with shock", "Painless", "Foul‑smelling"], ans: 1 },
+                { q: "Ball’s sign refers to:", options: ["Retraction of the uterus upward", "Fetal tachycardia", "Cervical dilation", "Contraction frequency"], ans: 0 },
+                { q: "Which finding differentiates incomplete from complete rupture?", options: ["Fetal distress", "Maternal hypotension", "Intact peritoneum (no hemoperitoneum)", "Absence of contractions"], ans: 2 },
+                { q: "A patient with uterine rupture may present with:", options: ["Normal vital signs despite heavy bleeding", "Hypotension, tachycardia, pallor", "Bradycardia, hypertension, fever", "Polyuria, weight gain"], ans: 1 },
+                { q: "In complete rupture, the fetal position may become:", options: ["Transverse or oblique due to uterine disruption", "Vertex", "Breech", "Unchanged"], ans: 0 }
+            ]},
+            management: { title: "Emergency Management", next: "nursing", questions: [
+                { q: "The definitive treatment for uterine rupture is:", options: ["Expectant management", "Immediate laparotomy (C‑section with uterine repair/hysterectomy)", "Vaginal delivery", "Oxytocin augmentation"], ans: 1 },
+                { q: "What is the first action when uterine rupture is suspected?", options: ["Perform vaginal exam", "Call for help, start large‑bore IV, notify OB team", "Administer tocolytics", "Wait for fetal heart recovery"], ans: 1 },
+                { q: "Initial resuscitation in suspected rupture includes:", options: ["IV fluids, oxygen, type & crossmatch, blood transfusion", "Only oral fluids", "Antibiotics only", "Arrange for transfer without intervention"], ans: 0 },
+                { q: "If the fetus is alive and in the abdomen, the surgeon should:", options: ["Attempt vaginal delivery", "Deliver by laparotomy", "Apply vacuum", "Administer tocolytics"], ans: 1 },
+                { q: "Which of the following may be required if the uterus cannot be repaired?", options: ["Hysterectomy", "Internal iliac artery ligation", "Uterine artery embolization", "All of the above"], ans: 3 },
+                { q: "The decision to repair vs remove the uterus depends on:", options: ["Extent of rupture, hemodynamic stability, desire for future fertility", "Gestational age only", "Patient's age", "Fetal weight"], ans: 0 },
+                { q: "After surgical repair, the patient should be monitored in:", options: ["General ward", "ICU for possible ongoing bleeding, DIC", "Home", "Outpatient clinic"], ans: 1 },
+                { q: "A patient with uterine rupture and massive hemorrhage requires:", options: ["Crystalloids only", "Blood products (PRBC, FFP, platelets) per massive transfusion protocol", "No blood products", "Albumin only"], ans: 1 },
+                { q: "Which of the following should be administered intraoperatively to prevent infection?", options: ["Antibiotics", "Heparin", "Aspirin", "Antiemetics"], ans: 0 },
+                { q: "The single most important factor for fetal survival in uterine rupture is:", options: ["Fetal weight", "Gestational age", "Time from rupture to delivery", "Mode of delivery"], ans: 2 }
+            ]},
+            nursing: { title: "Nursing Care & Complications", next: "mnemonics", questions: [
+                { q: "A nurse caring for a patient with a previous C‑section in labor should prioritize:", options: ["Frequent fetal heart monitoring", "Restricting fluids", "Delaying analgesia", "Preparing for discharge"], ans: 0 },
+                { q: "If uterine rupture is suspected, the nurse should immediately:", options: ["Increase oxytocin", "Call for help, start two large‑bore IVs, and prepare for emergency surgery", "Apply fundal pressure", "Continue routine monitoring"], ans: 1 },
+                { q: "Which of the following is a major maternal complication of uterine rupture?", options: ["DIC", "Infection", "Loss of fertility", "All of the above"], ans: 3 },
+                { q: "The nurse should assess for signs of DIC post‑rupture including:", options: ["Bleeding from IV sites, oozing, petechiae", "Bradycardia", "Hypoglycemia", "Polyuria"], ans: 0 },
+                { q: "A patient who undergoes hysterectomy for rupture will likely experience:", options: ["Grief over loss of fertility", "Increased future pregnancies", "No emotional impact", "Immediate return to normal"], ans: 0 },
+                { q: "To prevent uterine rupture, the nurse should:", options: ["Encourage VBAC without counseling", "Identify high‑risk patients and avoid unnecessary oxytocin", "Promote home birth", "Use fundal pressure routinely"], ans: 1 },
+                { q: "After a uterine rupture, the neonate may present with:", options: ["Hypoxic‑ischemic encephalopathy", "Macrosomia", "Polycythemia", "Hypoglycemia"], ans: 0 },
+                { q: "The nurse should document which critical time interval?", options: ["Time from diagnosis to delivery", "Maternal age", "Parity", "Last meal"], ans: 0 },
+                { q: "Post‑operative psychological support should include:", options: ["Validation of grief, counseling referral, bonding with baby if alive", "Discouraging discussion", "Avoiding mention of the event", "Immediate discharge"], ans: 0 },
+                { q: "Which of the following is a contraindication to a trial of labor after cesarean (TOLAC)?", options: ["Previous classical incision", "Low transverse incision", "One prior C‑section", "No uterine scars"], ans: 0 }
+            ]},
+            mnemonics: { title: "Mnemonics & Summary", next: "final_quiz_sec", questions: [
+                { q: "The mnemonic for risk factors of uterine rupture is:", options: ["C.O.T.S.", "H.E.L.P.", "B.U.B.B.L.E.", "V.E.A.L."], ans: 0 },
+                { q: "In the mnemonic C.O.T.S., 'C' stands for:", options: ["Cervical laceration", "Classical scar", "Cesarean section only", "Contractions"], ans: 1 },
+                { q: "The mnemonic for clinical signs of rupture is:", options: ["S.T.O.P.", "H.E.L.P.E.R.R.", "B.U.B.B.L.E.", "V.E.A.L."], ans: 0 },
+                { q: "In S.T.O.P., 'O' stands for:", options: ["Off fetal heart (bradycardia)", "Obstructed labor", "Oxygen", "Oxytocin"], ans: 0 },
+                { q: "The mnemonic for emergency management C.A.R.E.S. includes:", options: ["Call, Airway, Resuscitation, Emergency laparotomy, Stabilize", "Cervix, Abdomen, Rectum, Exam, Surgery", "Compress, Assess, Restore, Evacuate, Suture", "None"], ans: 0 },
+                { q: "Which incision type has the highest rupture risk?", options: ["Low transverse", "Classical vertical fundal", "Low vertical", "J‑shaped"], ans: 1 },
+                { q: "The mnemonic for complications H.I.F.D. stands for:", options: ["Hemorrhage, Infection, Fertility loss, DIC", "Hysterectomy, Infarct, Fever, Death", "Hypoxia, Ischemia, Fetal distress, Dystocia", "None"], ans: 0 },
+                { q: "The most common site of rupture in a scarred uterus is:", options: ["Fundus", "Lower uterine segment", "Cornua", "Cervix"], ans: 1 },
+                { q: "In the S.T.O.P. mnemonic, 'P' stands for:", options: ["Peritoneal signs/shock", "Pain", "Preterm", "Postpartum"], ans: 0 },
+                { q: "Which of the following is NOT part of the C.O.T.S. risk mnemonic?", options: ["Classical scar", "Obstructed labor", "Trauma", "Term pregnancy"], ans: 3 }
+            ]}
+        };
+        // Build final 50-item exam
+        let finalQ = [];
+        for(let sec of ['overview','risk','types','clinical','management','nursing','mnemonics']) {
+            finalQ.push(...quizzes[sec].questions.slice(0,7));
+        }
+        while(finalQ.length < 50) finalQ.push({ q: "The most important predictor of uterine rupture in a subsequent pregnancy is:", options: ["Type of previous uterine incision", "Maternal age", "Fetal weight", "Gestational age"], ans: 0 });
+        quizzes.final_quiz = { title: "Final 50‑Item Exam: Uterine Rupture", next: null, questions: finalQ };
+
+        let currentQuiz = null;
+
+        function unlockFirstSection() { if(!unlockedSections.includes('overview')) { unlockedSections.push('overview'); updateSidebarUI(); } showSection('overview'); }
+        function showSection(sectionId) {
+            if (!unlockedSections.includes(sectionId) && sectionId !== 'home') { alert("Complete the Active Recall Quiz at the bottom of the previous section to unlock."); return; }
+            document.querySelectorAll('.content-section').forEach(el => el.classList.add('hidden'));
+            document.getElementById(sectionId)?.classList.remove('hidden');
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('bg-rupture-light','text-rupture-dark','border-r-4','border-rupture-dark'));
+            const activeBtn = document.getElementById('btn-'+sectionId);
+            if(activeBtn) activeBtn.classList.add('bg-rupture-light','text-rupture-dark','border-r-4','border-rupture-dark');
+            if(window.innerWidth < 768) document.getElementById('sidebar').classList.add('hidden');
+        }
+        function updateSidebarUI() {
+            const sections = ['home','overview','risk','types','clinical','management','nursing','mnemonics','final_quiz_sec'];
+            sections.forEach(sec => {
+                const btn = document.getElementById('btn-'+sec);
+                if(!btn) return;
+                const lock = btn.querySelector('.fa-lock'), icon = btn.querySelector('.nav-icon');
+                if(unlockedSections.includes(sec) || sec==='home') { btn.classList.remove('locked-section'); if(lock) lock.classList.add('hidden'); if(icon) icon.classList.remove('hidden'); }
+                else { btn.classList.add('locked-section'); if(lock) lock.classList.remove('hidden'); if(icon) icon.classList.add('hidden'); }
+            });
+        }
+        function openQuiz(sectionId) { currentQuiz = sectionId; const qd = quizzes[sectionId]; if(!qd) return; document.getElementById('quiz-title').innerHTML = qd.title; const container = document.getElementById('quiz-questions-container'); container.innerHTML = ''; qd.questions.forEach((q, idx) => { let html = `<div class="bg-slate-50 p-4 rounded-xl mb-4"><p class="font-bold mb-3">${idx+1}. ${q.q}</p><div class="space-y-2">`; q.options.forEach((opt,oi) => { html += `<label class="flex items-center space-x-3 p-2 rounded-lg hover:bg-white cursor-pointer"><input type="radio" name="q${idx}" value="${oi}" class="form-radio text-rupture"><span>${opt}</span></label>`; }); html += `</div><div class="feedback-${idx} text-sm mt-2 hidden"></div></div>`; container.innerHTML += html; }); document.getElementById('quiz-submit-btn').classList.remove('hidden'); document.getElementById('quiz-result-container').classList.add('hidden'); document.getElementById('quiz-modal').classList.remove('hidden'); }
+        function closeQuiz() { document.getElementById('quiz-modal').classList.add('hidden'); }
+        function submitQuiz() {
+            const qd = quizzes[currentQuiz];
+            if(!qd) return;
+            let score = 0;
+            for(let i=0; i<qd.questions.length; i++) {
+                const sel = document.querySelector(`input[name="q${i}"]:checked`);
+                if(sel && parseInt(sel.value)===qd.questions[i].ans) score++;
+                const fbDiv = document.querySelector(`.feedback-${i}`);
+                if(fbDiv){
+                    fbDiv.classList.remove('hidden');
+                    const correctTxt = qd.questions[i].options[qd.questions[i].ans];
+                    if(sel && parseInt(sel.value)===qd.questions[i].ans) { fbDiv.innerHTML='<span class="text-green-700">✓ Correct</span>'; fbDiv.parentElement?.classList.add('quiz-feedback-correct'); }
+                    else { const selectedTxt = sel? qd.questions[i].options[parseInt(sel.value)]:"No answer"; fbDiv.innerHTML=`<span class="text-red-700">✗ Incorrect. Correct: ${correctTxt}. You answered: ${selectedTxt}</span>`; fbDiv.parentElement?.classList.add('quiz-feedback-wrong'); }
+                }
+            }
+            let percent = (score/qd.questions.length)*100;
+            let resultDiv = document.getElementById('quiz-result-container');
+            document.getElementById('quiz-submit-btn').classList.add('hidden');
+            resultDiv.classList.remove('hidden');
+            if(percent>=75){
+                if(currentQuiz==='final_quiz'){ resultDiv.innerHTML=`<div class="text-green-600 text-4xl text-center">🎉 Excellent! Score ${score}/${qd.questions.length} (${percent}%)<br>You mastered Uterine Rupture</div><button onclick="closeQuiz()" class="mt-4 bg-rupture text-white px-6 py-2 rounded-xl">Close</button>`; return; }
+                if(quizzes[currentQuiz].next && !unlockedSections.includes(quizzes[currentQuiz].next)) unlockedSections.push(quizzes[currentQuiz].next);
+                if(quizzes[currentQuiz].next === 'mnemonics' && !unlockedSections.includes('final_quiz_sec')) unlockedSections.push('final_quiz_sec');
+                updateSidebarUI();
+                resultDiv.innerHTML=`<div class="text-green-600 text-3xl text-center">✅ Passed! (${score}/${qd.questions.length})</div><button onclick="closeQuiz(); showSection('${quizzes[currentQuiz].next}')" class="mt-4 bg-green-600 text-white px-6 py-2 rounded-xl">Unlock Next Section</button>`;
+            } else { resultDiv.innerHTML=`<div class="text-red-600 text-3xl text-center">❌ Failed: ${score}/${qd.questions.length} (${percent}%)<br>Need 75%</div><button onclick="openQuiz('${currentQuiz}')" class="mt-4 bg-slate-600 text-white px-6 py-2 rounded-xl">Try Again</button>`; }
+        }
+        function toggleRecallMode() { const active = !document.body.classList.contains('recall-mode'); const toggle=document.getElementById('recall-toggle'),knob=document.getElementById('recall-knob'); if(active){ document.body.classList.add('recall-mode'); toggle.classList.add('bg-rupture-dark'); knob.classList.add('translate-x-6'); } else { document.body.classList.remove('recall-mode'); toggle.classList.remove('bg-rupture-dark'); knob.classList.remove('translate-x-6'); } }
+        function toggleMobileMenu() { const s=document.getElementById('sidebar'); if(s.classList.contains('hidden')) s.classList.remove('hidden','flex','absolute','h-full','z-50'); else s.classList.add('hidden'); }
+        document.addEventListener('DOMContentLoaded', () => { updateSidebarUI(); document.querySelectorAll('.reveal-text').forEach(el => el.addEventListener('click', function(){ if(document.body.classList.contains('recall-mode')) this.classList.toggle('revealed'); })); });
+    </script>
+</body>
+</html>
